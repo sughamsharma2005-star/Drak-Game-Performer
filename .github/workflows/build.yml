@@ -20,18 +20,12 @@ jobs:
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           unzip -q "$ZIP_FILE" -d project
-          cd project
-          find . -name settings.gradle.kts -o -name settings.gradle
 
       - name: Build APK
         run: |
           cd project
-          echo "android.useAndroidX=true" >>
-  gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
           gradle assembleDebug
-        
-          
-        
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
